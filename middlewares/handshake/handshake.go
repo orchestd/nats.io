@@ -45,6 +45,7 @@ func (mw handshake) Exec(next func(msg *nats.Msg)) func(msg *nats.Msg) {
 
 		if hs.Validate() != nil {
 			replyError(msg, InvalidErr)
+			return
 		}
 
 		next(msg)
